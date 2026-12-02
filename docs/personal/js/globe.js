@@ -10,12 +10,12 @@ const LAYERS = {
   prediction: {
     url: "assets/toc.png",
     caption:
-      "Predicted total organic carbon in surface sediments, in weight percent. The texture is the equirectangular globe from the dissertation: viridis from 0 to 2 wt %, grey for land, dark water where the grid has no prediction. Drag to turn it. Arrow keys rotate it.",
+      "Predicted TOC (wt %). The same texture as the dissertation defence slides.",
   },
   measurements: {
     url: "assets/toc_labels.png",
     caption:
-      "TOC measurements drawn on the same colour scale as the prediction. Sampling clusters on continental shelves and along ship tracks, which is why a random test error is not the same thing as skill in the unsampled ocean. Drag to turn the globe.",
+      "TOC measurements on the same colour scale. Most cores are on shelves and along ship tracks.",
   },
 };
 
