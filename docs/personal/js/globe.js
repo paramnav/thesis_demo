@@ -40,20 +40,13 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
 camera.position.set(0, 0.05, 4.5);
 
-scene.add(new THREE.AmbientLight(0xffffff, 0.95));
-const key = new THREE.DirectionalLight(0xffffff, 0.5);
-key.position.set(4, 2.5, 5);
-scene.add(key);
-const rim = new THREE.DirectionalLight(0x6ea8d4, 0.22);
-rim.position.set(-3, 1, -4);
-scene.add(rim);
-
 const radius = 1.05;
 const globe = new THREE.Mesh(
   new THREE.SphereGeometry(radius, 72, 72),
-  new THREE.MeshPhongMaterial({ shininess: 8, specular: 0x0a1a2a, color: 0x10202c })
+  new THREE.MeshBasicMaterial({ color: 0xffffff })
 );
-globe.rotation.y = 0.4;
+// u = 0.25 faces the camera at rotation 0. This turn brings the western Pacific forward.
+globe.rotation.y = 1.15;
 scene.add(globe);
 
 const atmosphere = new THREE.Mesh(
