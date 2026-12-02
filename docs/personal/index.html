@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/site.css?v=5" />
   <script type="importmap">
   {
     "imports": {
@@ -23,12 +23,13 @@
   <a class="skip" href="#content">Skip to content</a>
 
   <nav class="navbar" aria-label="Page">
-    <a class="nav-brand" href="#top">Naveen Kumar Parameswaran</a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#toc-globe">TOC map</a>
-      <a href="#education">Education</a>
-      <a href="#publications">Publications</a>
+    <div class="nav-start">
+      <a class="nav-brand" href="#top">Naveen Kumar Parameswaran</a>
+      <div class="nav-links">
+        <a class="is-current" href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#publications">Publications</a>
+      </div>
     </div>
     <div class="nav-icons">
       <a href="mailto:nparameswaran@geomar.de" title="E-mail">
@@ -42,44 +43,16 @@
     </div>
   </nav>
 
+  <header class="banner" id="top">
+    <div class="wrap">
+      <h1>Mapping the seafloor</h1>
+    </div>
+  </header>
+
   <main id="content">
-    <header class="title" id="top">
-      <h1>Naveen Kumar Parameswaran</h1>
-      <p class="description">Marine data scientist at GEOMAR Helmholtz Centre for Ocean Research Kiel.</p>
-    </header>
-
-    <section id="about">
-      <p>
-        I map organic carbon and sediment accumulation on the seafloor with neural networks.
-        The doctorate was in the Helmholtz School for Marine Data Science (MarDATA) at Kiel University,
-        supervised by Klaus Wallmann and Malte Braack, and defended on 17 August 2026.
-        Since 2024 I have also worked on the <a href="https://www.geomar.de/nparameswaran">KOMSo project</a>,
-        on carbon storage in sediments of the German Baltic Sea.
-      </p>
-      <p>
-        The published map is <a href="https://doi.org/10.5194/gmd-18-2521-2025">NN-TOC v1</a>
-        in <em>Geoscientific Model Development</em>.
-        Code is on <a href="https://github.com/paramnav/nn-toc">GitHub</a>,
-        and the interactive experiments from the dissertation are
-        <a href="https://paramnav.github.io/thesis_demo/">here</a>.
-      </p>
-    </section>
-
-    <section id="toc-globe">
-      <h2>TOC map</h2>
-      <p>
-        Predicted total organic carbon in surface sediments, from the globe used in the dissertation.
-        Colour is weight percent. Grey is land. Drag to rotate.
-      </p>
-      <figure>
+    <section class="intro" id="about">
+      <figure id="toc-globe">
         <div class="globe-panel">
-          <p class="globe-toolbar">
-            <span class="layer-switch" role="group" aria-label="Globe layer">
-              <button type="button" class="is-active" data-layer="prediction" aria-pressed="true">Prediction</button>
-              <button type="button" data-layer="measurements" aria-pressed="false">Measurements</button>
-            </span>
-            <button type="button" class="spin-toggle" data-spin aria-pressed="true">Pause</button>
-          </p>
           <div class="globe-stage">
             <canvas id="globe" aria-label="Spinning globe of predicted total organic carbon in marine surface sediments"></canvas>
             <p class="globe-fallback" hidden>
@@ -88,8 +61,34 @@
           </div>
           <img class="cbar" src="assets/toc_cbar.png" alt="Colour scale for total organic carbon, from 0 to 2 weight percent and above." />
         </div>
-        <figcaption id="globe-caption">Predicted TOC (wt %). The same texture as the dissertation defence slides.</figcaption>
+        <p class="globe-toolbar">
+          <span class="layer-switch" role="group" aria-label="Globe layer">
+            <button type="button" class="is-active" data-layer="prediction" aria-pressed="true">Prediction</button>
+            <button type="button" data-layer="measurements" aria-pressed="false">Measurements</button>
+          </span>
+          <button type="button" class="spin-toggle" data-spin aria-pressed="true">Pause</button>
+        </p>
+        <figcaption id="globe-caption">Predicted TOC (wt %). Grey is land. Drag to rotate.</figcaption>
       </figure>
+      <div>
+        <p>
+          I am a marine data scientist at
+          <a href="https://www.geomar.de/nparameswaran">GEOMAR Helmholtz Centre for Ocean Research Kiel</a>.
+          I map organic carbon and sediment accumulation on the seafloor with neural networks.
+        </p>
+        <p>
+          The doctorate was in the Helmholtz School for Marine Data Science (MarDATA) at Kiel University,
+          supervised by Klaus Wallmann and Malte Braack, and defended on 17 August 2026.
+          Since 2024 I have also worked on the KOMSo project, on carbon storage in sediments of the German Baltic Sea.
+        </p>
+        <p>
+          The published map is <a href="https://doi.org/10.5194/gmd-18-2521-2025">NN-TOC v1</a>
+          in <em>Geoscientific Model Development</em>.
+          Code is on <a href="https://github.com/paramnav/nn-toc">GitHub</a>,
+          and the interactive experiments from the dissertation are
+          <a href="https://paramnav.github.io/thesis_demo/">here</a>.
+        </p>
+      </div>
     </section>
 
     <section id="education">

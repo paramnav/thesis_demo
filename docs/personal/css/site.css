@@ -57,47 +57,72 @@ h1, h2, h3, .navbar, footer {
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  background: var(--purple);
+  justify-content: space-between;
+  gap: 1rem;
+  background: #170c3a;
   color: #fff;
-  padding: 0.75rem 1.25rem;
+  min-height: 3.6rem;
+  padding: 0.55rem 1.4rem;
 }
+
+.nav-start, .nav-links, .nav-icons {
+  display: flex;
+  align-items: center;
+}
+
+.nav-start { gap: 1.35rem; }
+.nav-links { gap: 1.05rem; }
+.nav-icons { gap: 0.95rem; }
 
 .nav-brand {
   color: #fff;
-  font-weight: 600;
-  font-size: 1.15rem;
-  margin-right: auto;
+  font-weight: 500;
+  font-size: 1.2rem;
 }
-.nav-brand:hover { color: var(--light-orange); text-decoration: none; }
+.nav-brand:hover { color: #fff; text-decoration: none; }
 
-.nav-links, .nav-icons { display: flex; align-items: center; gap: 1rem; }
-
-.nav-links a, .nav-icons a { color: #fff; font-weight: 500; }
-.nav-links a:hover, .nav-icons a:hover { color: var(--light-orange); text-decoration: none; }
+.nav-links a, .nav-icons a {
+  color: #fff;
+  font-weight: 400;
+  font-size: 1.02rem;
+}
+.nav-links a:hover, .nav-icons a:hover,
+.nav-links a.is-current {
+  color: var(--orange);
+  text-decoration: none;
+}
 
 .nav-icons svg { width: 1.05rem; height: 1.05rem; fill: currentColor; display: block; }
 
-main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2.2rem 1.25rem 3rem;
+.banner {
+  background: #cf4446;
+  color: #fff;
 }
 
-.title h1 {
-  margin: 0 0 0.4rem;
-  font-size: 2.4rem;
+.wrap, main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
+}
+
+.banner .wrap { padding-top: 2.35rem; padding-bottom: 1.9rem; }
+
+.banner h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 2.55rem;
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.01em;
 }
 
-.description {
-  margin: 0 0 1.4rem;
-  font-family: Jost, sans-serif;
-  font-weight: 400;
-  font-size: 1.2rem;
-  color: var(--muted);
+main { padding-top: 1.7rem; padding-bottom: 3rem; }
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(240px, 32%) 1fr;
+  gap: 1.6rem 2rem;
+  align-items: start;
 }
 
 h2 {
@@ -113,14 +138,16 @@ figure { margin: 1rem 0 0.4rem; }
 .globe-panel {
   background: #0c1820;
   color: #d7e4ee;
-  padding: 0.45rem 0.7rem 0.7rem;
+  padding: 0.35rem 0.35rem 0.45rem;
 }
 
 .globe-toolbar {
   display: flex;
   justify-content: space-between;
-  margin: 0.15rem 0 0.35rem;
+  gap: 0.6rem;
+  margin: 0.45rem 0 0.15rem;
   font-family: Jost, sans-serif;
+  font-size: 0.95rem;
 }
 
 .layer-switch { display: inline-flex; gap: 0.9rem; }
@@ -128,23 +155,23 @@ figure { margin: 1rem 0 0.4rem; }
 .globe-toolbar button {
   font: inherit;
   font-weight: 500;
-  color: var(--light-orange);
+  color: var(--orange);
   background: none;
   border: 0;
   padding: 0;
   cursor: pointer;
 }
 
-.globe-toolbar button:hover { color: #fff; }
+.globe-toolbar button:hover { color: var(--red); }
 
 .globe-toolbar button.is-active {
-  color: #fff;
+  color: var(--ink);
   font-weight: 600;
 }
 
 .globe-stage {
   position: relative;
-  width: min(100%, 26rem);
+  width: 100%;
   aspect-ratio: 1;
   margin: 0 auto;
 }
@@ -167,9 +194,9 @@ figure { margin: 1rem 0 0.4rem; }
 
 .cbar {
   display: block;
-  width: min(100%, 22rem);
+  width: 100%;
   height: auto;
-  margin: 0.15rem auto 0;
+  margin: 0.1rem auto 0;
 }
 
 figcaption {
@@ -235,17 +262,17 @@ footer {
   padding: 1.3rem 1.25rem 1.6rem;
 }
 
-footer p { max-width: 900px; margin: 0.2rem auto; }
+footer p { max-width: 1040px; margin: 0.2rem auto; padding: 0 1.4rem; }
 
 footer a { color: var(--light-orange); }
 footer a:hover { color: #fff; }
 
 @media (max-width: 720px) {
-  .navbar { flex-wrap: wrap; row-gap: 0.45rem; }
-  .nav-brand { flex: 1 1 auto; }
-  .nav-links { order: 3; flex-basis: 100%; gap: 0.8rem; }
-  .edu li { grid-template-columns: 1fr; gap: 0.1rem; }
-  .title h1 { font-size: 1.9rem; }
+  .navbar { flex-wrap: wrap; row-gap: 0.35rem; }
+  .nav-start { flex-wrap: wrap; gap: 0.35rem 1rem; }
+  .nav-links { flex-basis: 100%; }
+  .intro, .edu li { grid-template-columns: 1fr; }
+  .banner h1 { font-size: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
