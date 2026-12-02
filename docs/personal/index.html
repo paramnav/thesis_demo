@@ -4,9 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Naveen Kumar Parameswaran</title>
-  <meta name="description" content="Naveen Kumar Parameswaran, marine data scientist at GEOMAR, Kiel. NN-TOC and a globe of predicted total organic carbon in marine sediments." />
+  <meta name="description" content="Naveen Kumar Parameswaran is a marine data scientist at GEOMAR in Kiel, mapping organic carbon in marine sediments." />
   <meta name="author" content="Naveen Kumar Parameswaran" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/site.css" />
   <script type="importmap">
   {
@@ -19,115 +22,158 @@
 <body>
   <a class="skip" href="#content">Skip to content</a>
 
-  <header>
-    <h1>Naveen Kumar Parameswaran</h1>
+  <nav class="navbar" aria-label="Page">
+    <a class="nav-brand" href="#top">Naveen Kumar Parameswaran</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#toc-globe">TOC map</a>
+      <a href="#education">Education</a>
+      <a href="#publications">Publications</a>
+    </div>
+    <div class="nav-icons">
+      <a href="mailto:nparameswaran@geomar.de" title="E-mail">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4.5A1.5 1.5 0 0 1 1.5 3h13A1.5 1.5 0 0 1 16 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 11.5v-7zM1.5 4a.5.5 0 0 0-.5.5v.4l7 4.2 7-4.2v-.4a.5.5 0 0 0-.5-.5h-13zM15 6.3l-6.6 4a.8.8 0 0 1-.8 0L1 6.3V11.5a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5V6.3z"/></svg>
+        <span class="sr">E-mail</span>
+      </a>
+      <a href="https://github.com/paramnav" title="GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2 .4-2.5-.9-2.5-.9-.3-.8-.8-1-.8-1-.7-.4 0-.4 0-.4.7 0 1.1.7 1.1.7.7 1.1 1.8.8 2.2.6.1-.5.3-.8.5-1-1.6-.2-3.3-.8-3.3-3.5 0-.8.3-1.4.7-1.9-.1-.2-.3-.9.1-1.8 0 0 .6-.2 2 .7a7 7 0 0 1 3.6 0c1.4-.9 2-.7 2-.7.4.9.2 1.6.1 1.8.5.5.7 1.1.7 1.9 0 2.7-1.7 3.3-3.3 3.5.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4A8 8 0 0 0 8 0z"/></svg>
+        <span class="sr">GitHub</span>
+      </a>
+    </div>
+  </nav>
+
+  <main id="content">
+    <header class="title" id="top">
+      <h1>Naveen Kumar Parameswaran</h1>
+      <p class="description">Marine data scientist at GEOMAR Helmholtz Centre for Ocean Research Kiel.</p>
+    </header>
+
+    <section id="about">
+      <p>
+        I map organic carbon and sediment accumulation on the seafloor with neural networks.
+        The doctorate was in the Helmholtz School for Marine Data Science (MarDATA) at Kiel University,
+        supervised by Klaus Wallmann and Malte Braack, and defended on 17 August 2026.
+        Since 2024 I have also worked on the <a href="https://www.geomar.de/nparameswaran">KOMSo project</a>,
+        on carbon storage in sediments of the German Baltic Sea.
+      </p>
+      <p>
+        The published map is <a href="https://doi.org/10.5194/gmd-18-2521-2025">NN-TOC v1</a>
+        in <em>Geoscientific Model Development</em>.
+        Code is on <a href="https://github.com/paramnav/nn-toc">GitHub</a>,
+        and the interactive experiments from the dissertation are
+        <a href="https://paramnav.github.io/thesis_demo/">here</a>.
+      </p>
+    </section>
+
+    <section id="toc-globe">
+      <h2>TOC map</h2>
+      <p>
+        Predicted total organic carbon in surface sediments, from the globe used in the dissertation.
+        Colour is weight percent. Grey is land. Drag to rotate.
+      </p>
+      <figure>
+        <div class="globe-panel">
+          <p class="globe-toolbar">
+            <span class="layer-switch" role="group" aria-label="Globe layer">
+              <button type="button" class="is-active" data-layer="prediction" aria-pressed="true">Prediction</button>
+              <button type="button" data-layer="measurements" aria-pressed="false">Measurements</button>
+            </span>
+            <button type="button" class="spin-toggle" data-spin aria-pressed="true">Pause</button>
+          </p>
+          <div class="globe-stage">
+            <canvas id="globe" aria-label="Spinning globe of predicted total organic carbon in marine surface sediments"></canvas>
+            <p class="globe-fallback" hidden>
+              This browser could not start the 3D globe. Dark purple is low TOC and yellow is 2 wt % and above.
+            </p>
+          </div>
+          <img class="cbar" src="assets/toc_cbar.png" alt="Colour scale for total organic carbon, from 0 to 2 weight percent and above." />
+        </div>
+        <figcaption id="globe-caption">Predicted TOC (wt %). The same texture as the dissertation defence slides.</figcaption>
+      </figure>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="edu">
+        <li>
+          <p class="when">2021–2026</p>
+          <div>
+            <h3>PhD, marine data science</h3>
+            <p class="meta">Christian-Albrechts-Universität zu Kiel and GEOMAR · MarDATA · magna cum laude</p>
+            <p>
+              Dissertation:
+              <a href="https://nbn-resolving.org/urn:nbn:de:gbv:8:3-2026-04024-1"><em>Global prediction of organic carbon concentration, sediment mass accumulation and organic matter turnover in marine sediments using machine learning</em></a>.
+              Reviewers: Malte Braack and Klaus Wallmann.
+            </p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2017–2020</p>
+          <div>
+            <h3>M.Sc. Computational Sciences in Engineering</h3>
+            <p class="meta">Technische Universität Braunschweig</p>
+            <p>Thesis: numerical study of the tidally driven movement of floating particles in estuaries.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2013–2017</p>
+          <div>
+            <h3>B.Tech. Civil Engineering</h3>
+            <p class="meta">National Institute of Technology Karnataka, Surathkal</p>
+            <p>Thesis: wave modelling on the western coast of India and a coastal vulnerability analysis with MIKE 21.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <ul class="projects">
+        <li>
+          <h3>NN-TOC v1: global prediction of total organic carbon in marine sediments using deep neural networks</h3>
+          <p class="meta">Parameswaran, González, Burwicz-Galerne, Braack, and Wallmann · <em>Geoscientific Model Development</em> 18, 2521–2544 · 2025</p>
+          <p>
+            A 5 arc-minute map from 21,125 measurements. The upper 10 cm of oceanic sediment holds about 156 Pg of organic carbon, with a global mean of 0.61 wt %.
+          </p>
+          <p class="project-links">
+            <a href="https://doi.org/10.5194/gmd-18-2521-2025">Paper</a>
+            <a href="https://github.com/paramnav/nn-toc">Code</a>
+            <a href="https://doi.org/10.5281/zenodo.11186224">Data</a>
+          </p>
+        </li>
+        <li>
+          <h3>Global prediction of mass accumulation rates and organic carbon turnover using multi-task learning</h3>
+          <p class="meta">Parameswaran, Burwicz-Galerne, González, Braack, and Wallmann · submitted to <em>Global Biogeochemical Cycles</em></p>
+          <p>
+            The globe above is the TOC field from this multi-task map. The dissertation reports a sediment budget of about 30 Pg yr<sup>−1</sup> and organic-carbon burial of about 300 Tg C yr<sup>−1</sup>.
+          </p>
+          <p class="project-links">
+            <a href="https://doi.org/10.5281/zenodo.18591773">Data</a>
+            <a href="https://nbn-resolving.org/urn:nbn:de:gbv:8:3-2026-04024-1">Dissertation</a>
+          </p>
+        </li>
+        <li>
+          <h3>Spatial prediction of total organic carbon and mass accumulation rates in the Baltic Sea</h3>
+          <p class="meta">Parameswaran, Braack, and Wallmann · in preparation for <em>Frontiers in Marine Science</em></p>
+          <p>
+            1 arc-minute maps from 4,898 TOC and 570 mass-accumulation measurements. Basin TOC stock about 399 Tg; mud-restricted accumulation about 115 Tg yr<sup>−1</sup>.
+          </p>
+          <p class="project-links">
+            <a href="https://nbn-resolving.org/urn:nbn:de:gbv:8:3-2026-04024-1">Dissertation</a>
+          </p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Naveen Kumar Parameswaran · GEOMAR, Kiel</p>
     <p>
-      Marine data scientist<br />
-      <a href="https://www.geomar.de/nparameswaran">GEOMAR Helmholtz Centre for Ocean Research Kiel</a>
-    </p>
-    <p class="contact">
       <a href="mailto:nparameswaran@geomar.de">nparameswaran@geomar.de</a>
       · <a href="https://github.com/paramnav">GitHub</a>
       · <a href="https://www.geomar.de/nparameswaran">GEOMAR</a>
-      · <a href="https://paramnav.github.io/thesis_demo/">Thesis demos</a>
     </p>
-  </header>
-
-  <main id="content">
-    <h2>About</h2>
-    <p>
-      I map organic carbon and sediment accumulation on the seafloor with neural networks.
-      The doctorate was in the Helmholtz School for Marine Data Science (MarDATA)
-      at Kiel University, supervised by Klaus Wallmann and Malte Braack, and defended on 17 August 2026.
-      Since 2024 I have also worked on the KOMSo project, on carbon storage in sediments of the German Baltic Sea.
-    </p>
-
-    <h2 id="toc-globe">TOC map</h2>
-    <p>
-      Predicted total organic carbon in surface sediments, from the globe used in the dissertation.
-      Colour is weight percent (viridis, 0 to 2). Grey is land. Drag to rotate; arrow keys work too.
-    </p>
-    <figure class="globe-panel">
-      <p class="globe-toolbar">
-        <span class="layer-switch" role="group" aria-label="Globe layer">
-          <button type="button" class="is-active" data-layer="prediction" aria-pressed="true">Prediction</button>
-          <button type="button" data-layer="measurements" aria-pressed="false">Measurements</button>
-        </span>
-        <button type="button" class="spin-toggle" data-spin aria-pressed="true">Pause</button>
-      </p>
-      <div class="globe-stage">
-        <canvas id="globe" aria-label="Spinning globe of predicted total organic carbon in marine surface sediments"></canvas>
-        <p class="globe-fallback" hidden>
-          This browser could not start the 3D globe. Dark purple is low TOC and yellow is 2 wt % and above.
-        </p>
-      </div>
-      <img class="cbar" src="assets/toc_cbar.png" alt="Colour scale for total organic carbon, from 0 to 2 weight percent and above." />
-      <figcaption id="globe-caption">
-        Predicted TOC (wt %). The same texture as the dissertation defence slides.
-      </figcaption>
-    </figure>
-
-    <h2 id="education">Education</h2>
-    <ul class="cv">
-      <li>
-        <span class="when">2021–2026</span>
-        <div>
-          <strong>PhD, marine data science</strong>, Christian-Albrechts-Universität zu Kiel and GEOMAR.
-          MarDATA. Magna cum laude. Reviewers: Malte Braack and Klaus Wallmann.
-          <br />
-          Dissertation:
-          <a href="https://nbn-resolving.org/urn:nbn:de:gbv:8:3-2026-04024-1"><em>Global prediction of organic carbon concentration, sediment mass accumulation and organic matter turnover in marine sediments using machine learning</em></a>.
-        </div>
-      </li>
-      <li>
-        <span class="when">2017–2020</span>
-        <div>
-          <strong>M.Sc. Computational Sciences in Engineering</strong>, Technische Universität Braunschweig.
-          <br />
-          Thesis: numerical study of the tidally driven movement of floating particles in estuaries.
-        </div>
-      </li>
-      <li>
-        <span class="when">2013–2017</span>
-        <div>
-          <strong>B.Tech. Civil Engineering</strong>, National Institute of Technology Karnataka, Surathkal.
-          <br />
-          Thesis: wave modelling on the western coast of India and a coastal vulnerability analysis with MIKE 21.
-        </div>
-      </li>
-    </ul>
-
-    <h2 id="publications">Publications</h2>
-    <ol class="pubs">
-      <li>
-        Parameswaran, N., González, E., Burwicz-Galerne, E., Braack, M., and Wallmann, K. (2025).
-        NN-TOC v1: global prediction of total organic carbon in marine sediments using deep neural networks.
-        <em>Geoscientific Model Development</em>, 18, 2521–2544.
-        <a href="https://doi.org/10.5194/gmd-18-2521-2025">doi:10.5194/gmd-18-2521-2025</a>,
-        <a href="https://github.com/paramnav/nn-toc">code</a>,
-        <a href="https://doi.org/10.5281/zenodo.11186224">data</a>.
-        <br />
-        A 5 arc-minute map from 21,125 measurements. The upper 10 cm of oceanic sediment holds about 156 Pg of organic carbon, with a global mean of 0.61 wt %.
-      </li>
-      <li>
-        Parameswaran, N., Burwicz-Galerne, E., González, E., Braack, M., and Wallmann, K.
-        Global prediction of mass accumulation rates of marine sediments and organic carbon turnover using multi-task learning.
-        Submitted to <em>Global Biogeochemical Cycles</em>.
-        <a href="https://doi.org/10.5281/zenodo.18591773">data</a>,
-        <a href="https://nbn-resolving.org/urn:nbn:de:gbv:8:3-2026-04024-1">dissertation</a>.
-        <br />
-        The globe above is the TOC field from this multi-task map. The dissertation reports a sediment budget of about 30 Pg yr<sup>−1</sup> and organic-carbon burial of about 300 Tg C yr<sup>−1</sup>.
-      </li>
-      <li>
-        Parameswaran, N., Braack, M., and Wallmann, K.
-        Spatial prediction of total organic carbon and mass accumulation rates in the Baltic Sea.
-        In preparation for <em>Frontiers in Marine Science</em>.
-        <a href="https://nbn-resolving.org/urn:nbn:de:gbv:8:3-2026-04024-1">dissertation</a>.
-        <br />
-        1 arc-minute maps from 4,898 TOC and 570 mass-accumulation measurements. Basin TOC stock about 399 Tg; mud-restricted accumulation about 115 Tg yr<sup>−1</sup>.
-      </li>
-    </ol>
-  </main>
+  </footer>
 
   <script type="module" src="js/globe.js"></script>
 </body>
