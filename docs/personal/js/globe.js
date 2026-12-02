@@ -1,8 +1,4 @@
-/* Spinning TOC globe.
- * Same construction as the dissertation defence slides: an equirectangular
- * texture on a Phong sphere, plus a thin additive atmosphere.
- * Textures are 2160×1080 and already contain land (grey) and empty ocean.
- */
+/* Spinning TOC globe: equirectangular texture on a sphere, plus a thin atmosphere. */
 
 import * as THREE from "three";
 
@@ -10,7 +6,7 @@ const LAYERS = {
   prediction: {
     url: "assets/toc.png",
     caption:
-      "Predicted TOC (wt %). The same texture as the dissertation defence slides.",
+      "Predicted TOC (wt %). Grey is land. Drag to rotate.",
   },
   measurements: {
     url: "assets/toc_labels.png",
