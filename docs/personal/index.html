@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Naveen Kumar Parameswaran</title>
+  <meta name="description" content="Naveen Kumar Parameswaran maps total organic carbon in marine sediments with neural networks. NN-TOC v1, education, and the dissertation TOC globe." />
+  <meta name="author" content="Naveen Kumar Parameswaran" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top">Naveen Kumar Parameswaran</a>
+    <nav aria-label="Page">
+      <a href="#toc-globe">TOC globe</a>
+      <a href="#education">Education</a>
+      <a href="#publications">Publications</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="kicker">Marine data science · Kiel</p>
+        <h1>Total organic carbon, mapped from sparse seafloor measurements.</h1>
+        <p class="lede">
+          I am a marine data scientist at
+          <a href="https://www.geomar.de/nparameswaran">GEOMAR Helmholtz Centre for Ocean Research Kiel</a>.
+          My work uses neural networks to turn clustered sediment cores into continuous maps of
+          organic carbon and sediment accumulation. The doctorate was in the
+          Helmholtz School for Marine Data Science (MarDATA) at Kiel University,
+          supervised by Klaus Wallmann and Malte Braack, and defended in August 2026.
+        </p>
+        <ul class="facts" aria-label="NN-TOC in brief">
+          <li><strong>NN-TOC v1</strong><span>Published in Geoscientific Model Development, 2025</span></li>
+          <li><strong>5 arc-minute grid</strong><span>Shelf and deep sea predicted separately, then joined</span></li>
+          <li><strong>21,125 cores</strong><span>Global TOC compilation behind the published map</span></li>
+        </ul>
+        <p class="actions">
+          <a class="button" href="https://doi.org/10.5194/gmd-18-2521-2025">Read NN-TOC</a>
+          <a class="button button-quiet" href="https://github.com/paramnav/nn-toc">Model code</a>
+        </p>
+      </div>
+
+      <figure class="globe-panel" id="toc-globe">
+        <div class="globe-toolbar">
+          <div class="layer-switch" role="group" aria-label="Globe layer">
+            <button type="button" class="is-active" data-layer="prediction" aria-pressed="true">TOC prediction</button>
+            <button type="button" data-layer="measurements" aria-pressed="false">Measurements</button>
+          </div>
+          <button type="button" class="spin-toggle" data-spin aria-pressed="true">Pause</button>
+        </div>
+        <div class="globe-stage">
+          <canvas id="globe" aria-label="Spinning globe of predicted total organic carbon in marine surface sediments"></canvas>
+          <p class="globe-fallback" hidden>
+            This browser could not start the 3D globe. The colour scale below is the one used on the map:
+            dark purple is low TOC, yellow is 2&nbsp;wt&nbsp;% and above.
+          </p>
+        </div>
+        <img class="cbar" src="assets/toc_cbar.png" alt="Colour scale for total organic carbon, viridis, from 0 to 2 weight percent and above." />
+        <figcaption id="globe-caption">
+          Predicted total organic carbon in surface sediments, in weight percent.
+          The texture is the equirectangular globe from the dissertation: viridis from 0 to 2&nbsp;wt&nbsp;%,
+          grey for land, dark water where the grid has no prediction. Drag to turn it. Arrow keys rotate it.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="band" id="education">
+      <div class="band-head">
+        <h2>Education</h2>
+        <p>Applied mathematics and marine geoscience, from coastal engineering to global carbon maps.</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <p class="when">2021–2026</p>
+          <div>
+            <h3>Doctorate in marine data science</h3>
+            <p class="where">Christian-Albrechts-Universität zu Kiel and GEOMAR · MarDATA · magna cum laude</p>
+            <p>
+              Dissertation:
+              <a href="https://nbn-resolving.org/urn:nbn:de:gbv:8:3-2026-04024-1"><em>Global prediction of organic carbon concentration, sediment mass accumulation and organic matter turnover in marine sediments using machine learning</em></a>.
+              The thesis treats TOC and mass accumulation rate as a regression problem under covariate shift,
+              with Monte Carlo dropout for uncertainty and information gain for where the next sample helps most.
+              Oral examination: 17 August 2026. Reviewers: Malte Braack and Klaus Wallmann.
+            </p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2017–2020</p>
+          <div>
+            <h3>M.Sc. Computational Sciences in Engineering</h3>
+            <p class="where">Technische Universität Braunschweig</p>
+            <p>Master’s thesis: numerical study of the tidally driven movement of floating particles in estuaries.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">2013–2017</p>
+          <div>
+            <h3>B.Tech. Civil Engineering</h3>
+            <p class="where">National Institute of Technology Karnataka, Surathkal</p>
+            <p>Bachelor’s thesis: wave modelling on the western coast of India and a coastal vulnerability analysis with MIKE&nbsp;21.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="band" id="publications">
+      <div class="band-head">
+        <h2>Publications</h2>
+        <p>NN-TOC is the journal paper. The other two chapters of the dissertation extend the same maps to sediment accumulation and the Baltic Sea.</p>
+      </div>
+
+      <article class="paper paper-lead">
+        <p class="paper-status">Published · Geoscientific Model Development, 2025</p>
+        <h3>NN-TOC v1: global prediction of total organic carbon in marine sediments using deep neural networks</h3>
+        <p class="authors">Parameswaran, N., González, E., Burwicz-Galerne, E., Braack, M., and Wallmann, K.</p>
+        <p>
+          <em>Geoscientific Model Development</em> 18, 2521–2544.
+          A feed-forward network predicts TOC on a 5&nbsp;×&nbsp;5 arc-minute grid from a compilation of 21,125 measurements
+          and predictors that include seafloor lithology, benthic oxygen flux, and satellite chlorophyll.
+          On held-out cores it outperforms <em>k</em>-nearest neighbours and random forests, which overfit this dataset.
+          The upper 10&nbsp;cm of oceanic sediment holds about 156&nbsp;Pg of organic carbon, at a global mean concentration of 0.61&nbsp;%.
+          Monte Carlo dropout supplies a predictive uncertainty, and an information-gain map shows where another sample would teach the model the most.
+        </p>
+        <p class="paper-links">
+          <a href="https://doi.org/10.5194/gmd-18-2521-2025">Paper · doi:10.5194/gmd-18-2521-2025</a>
+          <a href="https://github.com/paramnav/nn-toc">Code</a>
+          <a href="https://doi.org/10.5281/zenodo.11186224">Data · Zenodo</a>
+        </p>
+      </article>
+
+      <div class="paper-grid">
+        <article class="paper">
+          <p class="paper-status">Submitted · Global Biogeochemical Cycles</p>
+          <h3>Global prediction of mass accumulation rates and organic carbon turnover using multi-task learning</h3>
+          <p class="authors">Parameswaran, N., Burwicz-Galerne, E., González, E., Braack, M., and Wallmann, K.</p>
+          <p>
+            A shared encoder predicts TOC and mass accumulation rate together. Their product, with an independent degradation constraint,
+            gives seafloor organic-carbon rain, burial, degradation, and burial efficiency.
+            The dissertation reports a global sediment budget of about 30&nbsp;Pg&nbsp;yr<sup>−1</sup> and organic-carbon burial of about 300&nbsp;Tg&nbsp;C&nbsp;yr<sup>−1</sup>.
+            The globe on this page is the TOC field from that multi-task map.
+          </p>
+          <p class="paper-links">
+            <a href="https://doi.org/10.5281/zenodo.18591773">Dataset · Zenodo</a>
+            <a href="https://nbn-resolving.org/urn:nbn:de:gbv:8:3-2026-04024-1">Dissertation</a>
+          </p>
+        </article>
+
+        <article class="paper">
+          <p class="paper-status">In preparation · Frontiers in Marine Science</p>
+          <h3>Spatial prediction of total organic carbon and mass accumulation rates in the Baltic Sea</h3>
+          <p class="authors">Parameswaran, N., Braack, M., and Wallmann, K.</p>
+          <p>
+            The same workflow at 1 arc-minute resolution, on 4,898 TOC and 570 mass-accumulation measurements.
+            The dissertation reports a basin TOC stock of about 399&nbsp;Tg and a mud-restricted accumulation budget of 115&nbsp;Tg&nbsp;yr<sup>−1</sup>.
+            This is the regional half of the KOMSo project on carbon storage in sediments of the German Baltic.
+          </p>
+          <p class="paper-links">
+            <a href="https://nbn-resolving.org/urn:nbn:de:gbv:8:3-2026-04024-1">Dissertation</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Naveen Kumar Parameswaran · GEOMAR, Kiel</p>
+    <p>
+      <a href="mailto:nparameswaran@geomar.de">nparameswaran@geomar.de</a>
+      · <a href="https://github.com/paramnav">GitHub</a>
+      · <a href="https://www.geomar.de/nparameswaran">GEOMAR</a>
+      · <a href="https://paramnav.github.io/thesis_demo/">Interactive thesis demos</a>
+    </p>
+  </footer>
+
+  <script type="module" src="js/globe.js"></script>
+</body>
+</html>
